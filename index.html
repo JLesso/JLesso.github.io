@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Jose Lesso, portfolio v3.1 (October 2026).
+  Jose Lesso, portfolio v3.2 (December 2026).
   One self-contained file: no frameworks, no build step, no trackers, no outside requests.
   Icons: Feather Icons (MIT License, https://feathericons.com).
   Tech icons: Devicon v2.16.0 (MIT License, Copyright (c) 2015 konpa, https://github.com/devicons/devicon),
@@ -343,6 +343,14 @@
   .ps-row > .ar { flex: 0 0 36px; min-width: 36px; }
   .ps .wide { width: 100%; max-width: 340px; }
 
+  /* Edge policy: request -> 3 checks in order -> allow. Each check has its deny code on the right. */
+  .edge { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, .55fr); align-items: center; width: 100%; max-width: 440px; }
+  .edge > * { grid-column: 1; }
+  .edge > .ar { grid-column: 2; flex: none; min-width: 36px; }
+  .edge > .deny { grid-column: 3; color: var(--warn); border-color: rgba(255, 143, 143, .45); }
+  .proj-links a.txt { width: auto; height: auto; margin-left: 6px; padding: 8px 0; color: var(--blue); font: 13px var(--mono); }
+  .proj-links a.txt:hover, .proj-links a.txt:focus-visible { color: var(--blue-l); }
+
   /* UDP: Go-Back-N window over a row of packets */
   .udp { width: 100%; max-width: 460px; }
   .pk { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
@@ -427,7 +435,7 @@
   .fact p:last-child { margin: 0; color: var(--text); font-size: 16px; }
 
   /* ---------- About (plain line until the real text is written) ---------- */
-  .soon { margin: 0; color: var(--text); font-size: 19px; }
+  .soon { max-width: 660px; margin: 0; color: var(--text); font-size: 18px; }
 
   /* ---------- Contact ---------- */
   .contact-h { margin: 0 0 14px; color: var(--text); font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
@@ -565,6 +573,38 @@
 
         <li class="proj reveal">
           <div class="proj-viz">
+            <div class="viz tilt" role="img" aria-label="Diagram of the edge policy engine: each request goes through a per-IP token-bucket rate limit (denied with 429), then an authentication and ownership check (401 or 403), then a positive-allowlist schema check (400). A request that passes all three is allowed with status 200.">
+              <p class="viz-k">// how it works</p>
+              <div class="edge">
+                <div class="nd ghost">request</div>
+                <div class="vl"></div>
+                <div class="nd hot">1 · rate limit<small>per-IP token bucket</small></div>
+                <div class="ar"></div>
+                <div class="nd ghost deny">429</div>
+                <div class="vl"></div>
+                <div class="nd hot">2 · auth + BOLA<small>token + owner check</small></div>
+                <div class="ar"></div>
+                <div class="nd ghost deny">401 / 403</div>
+                <div class="vl"></div>
+                <div class="nd hot">3 · schema<small>positive allowlist</small></div>
+                <div class="ar"></div>
+                <div class="nd ghost deny">400</div>
+                <div class="vl"></div>
+                <div class="nd">ALLOW 200</div>
+              </div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <p class="kicker">Security project · Nov 2026</p>
+            <h3 class="proj-title"><a href="https://github.com/JLesso/Edge-Security-Policy-Engine">Edge API Security Policy Engine</a></h3>
+            <p class="proj-desc">The checks an API gateway runs before a request reaches the backend, written in Java. Each request goes through a per-IP token-bucket rate limit, a check that the caller owns the data they ask for (BOLA), and an allowlist check on the request body, in that order.</p>
+            <ul class="proj-tech" aria-label="Built with"><li>Java</li><li>Token bucket</li><li>OWASP API #1 (BOLA)</li><li>Input validation</li></ul>
+            <div class="proj-links"><a href="https://github.com/JLesso/Edge-Security-Policy-Engine" aria-label="Edge policy engine source code on GitHub"><svg aria-hidden="true" focusable="false"><use href="#i-github"/></svg></a><a class="txt" href="https://github.com/JLesso/Edge-Security-Policy-Engine#readme">Read the writeup →</a></div>
+          </div>
+        </li>
+
+        <li class="proj reveal">
+          <div class="proj-viz">
             <div class="viz tilt" role="img" aria-label="Diagram of PoliScan: Form 700 holdings and Legistar votes go into the FastAPI backend, which checks only the items each official voted for, runs a cached LLM check, and flags votes tied to a holding.">
               <p class="viz-k">// how it works</p>
               <img class="shot" src="poliscan.png" alt="" onerror="this.remove()">
@@ -699,11 +739,10 @@
     <section class="sec" id="now" aria-labelledby="now-h">
       <h2 class="sec-h reveal" id="now-h"><span class="c">// 03</span>Now</h2>
       <div class="now reveal">
-        <p class="now-k mono">// updated October 2026</p>
+        <p class="now-k mono">// updated December 2026</p>
         <ul class="ticks">
           <li>Studying for CompTIA Security+</li>
-          <li>Working through PortSwigger Web Security Academy labs (access control so far)</li>
-          <li>Up next: a routing project (Dijkstra's algorithm) for my networks class</li>
+          <li>Practicing coding interview problems on LeetCode and HackerRank</li>
           <li>Applying for summer 2027 internships</li>
         </ul>
       </div>
@@ -715,7 +754,7 @@
 
     <section class="sec" id="about" aria-labelledby="about-h">
       <h2 class="sec-h reveal" id="about-h"><span class="c">// 04</span>About</h2>
-      <p class="soon reveal">Coming soon.</p>
+      <p class="soon reveal">I'm a computer science student at Sacramento State, and I'm graduating in May 2028. I'm working toward backend and application security roles, because I like figuring out how something can break and then building the checks that stop it. Right now I'm going to school full time and working a part-time job.</p>
     </section>
 
     <section class="sec contact reveal" id="contact" aria-labelledby="contact-h">
@@ -737,7 +776,7 @@
     <li><a href="https://www.linkedin.com/in/jose-lesso" aria-label="LinkedIn"><svg aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg></a></li>
     <li><a href="mailto:jose.lesso1313@gmail.com" aria-label="Email"><svg aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></a></li>
   </ul>
-  <p>Last updated October 2026.</p>
+  <p>Last updated December 2026.</p>
 </footer>
 
 <script>
